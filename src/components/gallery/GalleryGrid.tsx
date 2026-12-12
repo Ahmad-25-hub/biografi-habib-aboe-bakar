@@ -96,11 +96,11 @@ export function GalleryGrid() {
               onClick={() => setFilter(f.id)}
               className={cn(
                 "flex items-center gap-2 rounded-full border px-4 py-2 text-[0.88rem] transition-colors duration-300",
-                active ? "border-night bg-night text-ivory" : "border-night/20 text-night/70 hover:border-night/50 hover:text-night",
+                active ? "border-orange bg-orange text-night" : "border-night/20 text-night/70 hover:border-night/50 hover:text-night",
               )}
             >
               {f.label}
-              <span className={cn("font-mono text-[0.7rem]", active ? "text-gold-soft" : "text-bronze")}>{count}</span>
+              <span className={cn("font-mono text-[0.7rem]", active ? "text-night" : "text-orange-deep")}>{count}</span>
             </button>
           );
         })}
@@ -123,28 +123,29 @@ export function GalleryGrid() {
               className="group block w-full text-left"
               aria-label={`Perbesar foto: ${p.caption}`}
             >
-              <span className="relative block overflow-hidden bg-sand">
+              <span className="relative block overflow-hidden bg-sand outline-1 -outline-offset-1 outline-night/10">
                 <Image
                   src={p.src}
                   alt={p.alt}
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
                   quality={80}
+                  loading={i === 0 ? "eager" : "lazy"}
                   placeholder={p.src.blurDataURL ? "blur" : "empty"}
                   className={cn(
                     "h-auto w-full transition-transform duration-[1.2s] ease-cine group-hover:scale-[1.04]",
-                    p.id === "potret-2023" && "bg-[linear-gradient(180deg,#1d2a45,#0b1220)]",
+                    p.id === "potret-2023" && "bg-orange",
                   )}
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-ivory/90 text-night opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/90 text-night opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                   +
                 </span>
               </span>
               <span className="mt-4 flex items-baseline gap-3">
-                <span className="label-mono text-[0.6rem] text-bronze">{p.year}</span>
-                <span className="label-mono text-[0.6rem] text-night/45">
+                <span className="label-mono text-[0.6rem] text-orange-deep">{p.year}</span>
+                <span className="label-mono text-[0.6rem] text-night/60">
                   {p.category === "tokoh" ? "Dokumentasi tokoh" : "Tempat & suasana"}
                 </span>
               </span>
@@ -165,12 +166,12 @@ export function GalleryGrid() {
           if (event.key === "ArrowRight") step(1);
           if (event.key === "ArrowLeft") step(-1);
         }}
-        className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto border-0 bg-ink/95 p-0 text-ivory backdrop:bg-ink/80"
+        className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto border-0 bg-ink/95 p-0 text-white backdrop:bg-ink/80"
       >
         {current && (
           <div className="flex min-h-full flex-col">
             <div className="container-x flex items-center justify-between gap-4 py-5">
-              <p className="label-mono text-ivory/60">
+              <p className="label-mono text-white/60">
                 {String((openIndex ?? 0) + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
               </p>
               <div className="flex items-center gap-2">
@@ -181,7 +182,7 @@ export function GalleryGrid() {
                 <button
                   type="button"
                   onClick={close}
-                  className="label-mono flex h-11 items-center gap-3 rounded-full border border-ivory/25 px-4 transition-colors hover:border-gold hover:text-gold"
+                  className="label-mono flex h-11 items-center gap-3 rounded-full border border-white/25 px-4 transition-colors hover:border-orange hover:text-orange"
                 >
                   Tutup <span aria-hidden="true">✕</span>
                 </button>
@@ -211,23 +212,23 @@ export function GalleryGrid() {
                   quality={90}
                   className={cn(
                     "animate-fade-up mx-auto h-auto max-h-[62dvh] w-auto max-w-full lg:max-h-[78dvh]",
-                    current.id === "potret-2023" && "bg-[linear-gradient(180deg,#1d2a45,#0b1220)]",
+                    current.id === "potret-2023" && "bg-orange",
                   )}
                 />
               </figure>
               <div className="lg:col-span-4">
-                <p className="label-mono text-gold">{current.year}</p>
+                <p className="label-mono text-orange">{current.year}</p>
                 <p className="mt-4 font-display text-display-sm">{current.caption}</p>
-                <dl className="mt-8 space-y-4 border-t border-ivory/12 pt-6 text-[0.9rem]">
+                <dl className="mt-8 space-y-4 border-t border-white/12 pt-6 text-[0.9rem]">
                   <div>
-                    <dt className="label-mono text-[0.6rem] text-ivory/45">Fotografer / sumber</dt>
-                    <dd className="mt-1 text-ivory/85">{current.author}</dd>
+                    <dt className="label-mono text-[0.6rem] text-white/55">Fotografer / sumber</dt>
+                    <dd className="mt-1 text-white/85">{current.author}</dd>
                   </div>
                   <div>
-                    <dt className="label-mono text-[0.6rem] text-ivory/45">Lisensi</dt>
-                    <dd className="mt-1 text-ivory/85">
+                    <dt className="label-mono text-[0.6rem] text-white/55">Lisensi</dt>
+                    <dd className="mt-1 text-white/85">
                       {current.licenseUrl ? (
-                        <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-ivory/30 underline-offset-4 hover:decoration-ivory">
+                        <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
                           {current.license}
                           <span className="sr-only"> (membuka tab baru)</span>
                         </a>
@@ -237,15 +238,15 @@ export function GalleryGrid() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="label-mono text-[0.6rem] text-ivory/45">Perubahan</dt>
-                    <dd className="mt-1 text-ivory/85">{current.changes}</dd>
+                    <dt className="label-mono text-[0.6rem] text-white/55">Perubahan</dt>
+                    <dd className="mt-1 text-white/85">{current.changes}</dd>
                   </div>
                 </dl>
                 <a
                   href={current.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="label-mono mt-8 inline-flex items-center gap-2 text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+                  className="label-mono mt-8 inline-flex items-center gap-2 text-orange underline decoration-orange/40 underline-offset-4 hover:decoration-orange"
                 >
                   Lihat berkas asli di Wikimedia Commons ↗<span className="sr-only"> (membuka tab baru)</span>
                 </a>
@@ -253,7 +254,7 @@ export function GalleryGrid() {
                   <StepButton direction="prev" onClick={() => step(-1)} />
                   <StepButton direction="next" onClick={() => step(1)} />
                 </div>
-                <p className="mt-4 hidden text-xs text-ivory/40 lg:block">
+                <p className="mt-4 hidden text-xs text-white/55 lg:block">
                   Gunakan tombol panah kiri/kanan pada papan ketik untuk berpindah foto.
                 </p>
               </div>
@@ -271,7 +272,7 @@ function StepButton({ direction, onClick }: { direction: "prev" | "next"; onClic
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Foto sebelumnya" : "Foto berikutnya"}
-      className="flex size-11 items-center justify-center rounded-full border border-ivory/25 transition-colors hover:border-gold hover:text-gold"
+      className="flex size-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-orange hover:text-orange"
     >
       <span aria-hidden="true">{direction === "prev" ? "←" : "→"}</span>
     </button>

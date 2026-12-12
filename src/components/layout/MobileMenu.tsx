@@ -59,7 +59,7 @@ export function MobileMenu({ open, onClose, returnFocusRef, pathname }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
-          className="fixed inset-0 z-40 flex flex-col bg-ink text-ivory lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-ink text-white lg:hidden"
           initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -84,8 +84,8 @@ export function MobileMenu({ open, onClose, returnFocusRef, pathname }: Props) {
                         aria-current={active ? "page" : undefined}
                         className="group flex items-baseline gap-4 py-2"
                       >
-                        <span className="label-mono w-8 text-gold">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-display text-[clamp(2.6rem,11vw,4.5rem)] leading-none transition-colors group-aria-[current=page]:italic group-aria-[current=page]:text-gold">
+                        <span className="label-mono w-8 text-orange">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-display text-[clamp(2.6rem,11vw,4.5rem)] leading-none transition-colors group-aria-[current=page]:italic group-aria-[current=page]:text-orange">
                           {item.label}
                         </span>
                       </TransitionLink>
@@ -97,13 +97,13 @@ export function MobileMenu({ open, onClose, returnFocusRef, pathname }: Props) {
           </nav>
 
           <motion.div
-            className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-ivory/10 py-6"
+            className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
           >
-            <p className="label-mono text-ivory/50">Media sosial</p>
+            <p className="label-mono text-white/50">Media sosial</p>
             <ul className="flex gap-5">
               {socials.map((s) => (
                 <li key={s.label}>

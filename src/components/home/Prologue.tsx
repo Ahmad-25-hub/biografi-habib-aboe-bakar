@@ -75,34 +75,34 @@ export function Prologue() {
           </div>
           <p
             data-words
-            className="font-display text-[clamp(1.9rem,3.6vw,3.9rem)] leading-[1.12] tracking-[-0.01em] text-ivory lg:col-span-9"
+            className="font-display text-[clamp(1.9rem,3.6vw,3.9rem)] leading-[1.12] tracking-[-0.01em] text-white lg:col-span-9"
           >
             Lahir di Jakarta pada 1964, ia ditempa organisasi kepanduan dan pelajar sejak remaja, masuk jajaran pengurus
-            pusat Partai Keadilan pada 1999, dan sejak 2004 mewakili <em className="text-gold-soft">Kalimantan Selatan</em> di
+            pusat Partai Keadilan pada 1999, dan sejak 2004 mewakili <em className="text-orange">Kalimantan Selatan</em> di
             Senayan — lima periode berturut-turut.
           </p>
         </div>
 
         <div data-ledger className="relative mt-24 lg:mt-32">
-          <span data-ledger-line aria-hidden="true" className="absolute inset-x-0 top-0 block h-px origin-left bg-ivory/15" />
+          <span data-ledger-line aria-hidden="true" className="absolute inset-x-0 top-0 block h-px origin-left bg-white/15" />
           <dl className="grid sm:grid-cols-2 lg:grid-cols-4">
             {ledger.map((item, i) => (
               <div
                 key={item.label}
-                className="flex flex-col border-b border-ivory/10 py-8 sm:px-6 sm:[&:nth-child(odd)]:pl-0 lg:border-b-0 lg:border-r lg:px-6 lg:py-10 lg:first:pl-0 lg:last:border-r-0 xl:px-8"
+                className="flex flex-col border-b border-white/10 py-8 sm:px-6 sm:[&:nth-child(odd)]:pl-0 lg:border-b-0 lg:border-r lg:px-6 lg:py-10 lg:first:pl-0 lg:last:border-r-0 xl:px-8"
               >
-                <dt className="order-2 mt-5 max-w-[16rem] text-[0.95rem] leading-snug text-ivory/80">{item.label}</dt>
+                <dt className="order-2 mt-5 max-w-[16rem] text-[0.95rem] leading-snug text-white/80">{item.label}</dt>
                 <dd className="order-1">
-                  <span aria-hidden="true" className="label-mono mb-6 block text-[0.6rem] text-gold">
+                  <span aria-hidden="true" className="label-mono mb-6 block text-[0.6rem] text-orange">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="split-line-mask block overflow-hidden">
-                    <span data-stat className="block font-display text-[clamp(2.4rem,3.4vw,4rem)] leading-none text-ivory">
+                    <span data-stat className="block font-display text-[clamp(2.4rem,3.4vw,4rem)] leading-none text-white">
                       {item.value}
                     </span>
                   </span>
                 </dd>
-                <dd className="order-3 label-mono mt-3 text-[0.6rem] text-ivory/45">{item.note}</dd>
+                <dd className="order-3 label-mono mt-3 text-[0.6rem] text-white/55">{item.note}</dd>
               </div>
             ))}
           </dl>

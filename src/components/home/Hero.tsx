@@ -109,7 +109,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="hero-pending hero-track relative bg-night">
+    <section ref={root} aria-labelledby="hero-title" data-surface="clear" className="hero-pending hero-track relative bg-night">
       <div data-stage className="hero-stage sticky top-0 isolate h-svh overflow-clip bg-ink">
         <div aria-hidden="true" data-hero data-backdrop className="hero-backdrop absolute inset-0" />
         <figure>
@@ -143,7 +143,7 @@ export function Hero() {
           </div>
 
           <div data-depth="foot" className="flex h-(--foot) flex-col items-center px-(--pad-x) pb-5 text-center lg:pb-7">
-            <p data-hero data-fade className="hero-lead text-ivory/80">
+            <p data-hero data-fade className="hero-lead text-white/80">
               Anggota DPR RI Fraksi PKS dari Kalimantan Selatan, lima periode{" "}
               <span className="whitespace-nowrap">berturut-turut</span> sejak Pemilu 2004. Kini bertugas di Komisi III.
             </p>
@@ -151,11 +151,11 @@ export function Hero() {
               data-hero
               data-fade
               href="#prolog"
-              className="hero-cue label-mono mt-auto flex flex-col items-center gap-3 px-3 pt-1.5 text-[0.62rem] text-ivory/70 transition-colors hover:text-ivory"
+              className="hero-cue label-mono mt-auto flex flex-col items-center gap-3 px-3 pt-1.5 text-[0.62rem] text-white/70 transition-colors hover:text-white"
             >
               Gulir untuk menjelajah
-              <span aria-hidden="true" className="relative block h-8 w-px overflow-hidden bg-ivory/15">
-                <span className="animate-scroll-cue absolute inset-0 bg-gold-soft" />
+              <span aria-hidden="true" className="relative block h-8 w-px overflow-hidden bg-white/15">
+                <span className="animate-scroll-cue absolute inset-0 bg-orange" />
               </span>
             </a>
           </div>

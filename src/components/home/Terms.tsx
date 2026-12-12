@@ -92,7 +92,7 @@ export function Terms() {
               </h2>
             </div>
             <div className="max-w-xs">
-              <p className="text-[0.95rem] leading-relaxed text-ivory/65">
+              <p className="text-[0.95rem] leading-relaxed text-white/65">
                 Sejak 2004, ia lima kali dilantik sebagai anggota DPR RI — seluruhnya mewakili Kalimantan Selatan.
               </p>
               <PhotoCredit />
@@ -101,7 +101,7 @@ export function Terms() {
 
           <div className="grid flex-1 grid-cols-12 items-center gap-8">
             <div className="col-span-7">
-              <p className="label-mono text-gold">
+              <p className="label-mono text-orange">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={term.ordinal}
@@ -116,7 +116,7 @@ export function Terms() {
                 </AnimatePresence>
               </p>
               <p className="mt-4 flex items-end gap-6 font-display leading-[0.8]" aria-hidden="true">
-                <span className="relative inline-block overflow-hidden pb-[0.06em] text-[clamp(7rem,15vw,15rem)] tracking-[-0.03em] text-ivory">
+                <span className="relative inline-block overflow-hidden pb-[0.06em] text-[clamp(7rem,15vw,15rem)] tracking-[-0.03em] text-white">
                   <span className="invisible">0000</span>
                   <AnimatePresence initial={false}>
                     <motion.span
@@ -131,7 +131,7 @@ export function Terms() {
                     </motion.span>
                   </AnimatePresence>
                 </span>
-                <span className="relative mb-[0.15em] inline-block overflow-hidden text-[clamp(2.4rem,4.4vw,4.5rem)] italic text-gold-soft">
+                <span className="relative mb-[0.15em] inline-block overflow-hidden text-[clamp(2.4rem,4.4vw,4.5rem)] italic text-orange">
                   <span className="invisible">–0000</span>
                   <AnimatePresence initial={false}>
                     <motion.span
@@ -161,12 +161,12 @@ export function Terms() {
                   <p className="sr-only">
                     {term.ordinal}, {term.start}–{term.end}.
                   </p>
-                  <p className="label-mono text-ivory/50">Daerah pemilihan</p>
+                  <p className="label-mono text-white/50">Daerah pemilihan</p>
                   <p className="mt-2 font-display text-display-sm">{term.district}</p>
-                  <ul className="mt-8 space-y-4 border-t border-ivory/12 pt-6">
+                  <ul className="mt-8 space-y-4 border-t border-white/12 pt-6">
                     {term.highlights.map((h) => (
-                      <li key={h} className="flex gap-4 text-[0.98rem] leading-relaxed text-ivory/80">
-                        <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+                      <li key={h} className="flex gap-4 text-[0.98rem] leading-relaxed text-white/80">
+                        <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-orange" />
                         {h}
                       </li>
                     ))}
@@ -178,8 +178,8 @@ export function Terms() {
           </div>
 
           <div>
-            <div className="relative h-px bg-ivory/12">
-              <span ref={barRef} aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-gold" />
+            <div className="relative h-px bg-white/12">
+              <span ref={barRef} aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-orange" />
             </div>
             <ul className="grid grid-cols-5" aria-label="Pilih periode">
               {terms.map((item, i) => (
@@ -190,10 +190,10 @@ export function Terms() {
                     aria-current={i === active ? "true" : undefined}
                     className={cn(
                       "group flex w-full items-baseline gap-3 pt-5 text-left transition-colors duration-500",
-                      i === active ? "text-ivory" : "text-ivory/40 hover:text-ivory/75",
+                      i === active ? "text-white" : "text-white/55 hover:text-white/80",
                     )}
                   >
-                    <span className="label-mono text-[0.6rem] text-gold">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="label-mono text-[0.6rem] text-orange">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-display text-[1.6rem] leading-none">
                       {item.start}–{String(item.end).slice(2)}
                     </span>
@@ -212,27 +212,29 @@ export function Terms() {
           <Image src={photo.src} alt={photo.alt} fill sizes="100vw" quality={70} placeholder="blur" className="object-cover opacity-50" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/40 to-ink" />
           <div className="container-x absolute inset-x-0 bottom-0 pb-6">
-            <SectionLabel index="Bab IV">Parlemen</SectionLabel>
+            <SectionLabel index="Bab IV" tone="photo">
+              Parlemen
+            </SectionLabel>
             <h2 className="mt-5 font-display text-display-lg">Lima Periode di Senayan</h2>
           </div>
         </div>
         <div className="container-x pb-24 pt-8">
-          <p className="text-[1rem] leading-relaxed text-ivory/70">
+          <p className="text-[1rem] leading-relaxed text-white/70">
             Sejak 2004, ia lima kali dilantik sebagai anggota DPR RI — seluruhnya mewakili Kalimantan Selatan.
           </p>
           <ol className="mt-10">
             {terms.map((item) => (
-              <li key={item.start} className="border-t border-ivory/12 py-8">
-                <p className="label-mono text-gold">{item.ordinal}</p>
+              <li key={item.start} className="border-t border-white/12 py-8">
+                <p className="label-mono text-orange">{item.ordinal}</p>
                 <p className="mt-3 font-display text-display-md">
                   {item.start}
-                  <span className="italic text-gold-soft">–{item.end}</span>
+                  <span className="italic text-orange">–{item.end}</span>
                 </p>
-                <p className="mt-2 text-ivory/60">Dapil {item.district}</p>
+                <p className="mt-2 text-white/60">Dapil {item.district}</p>
                 <ul className="mt-5 space-y-3">
                   {item.highlights.map((h) => (
-                    <li key={h} className="flex gap-4 text-[0.95rem] leading-relaxed text-ivory/80">
-                      <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+                    <li key={h} className="flex gap-4 text-[0.95rem] leading-relaxed text-white/80">
+                      <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-orange" />
                       {h}
                     </li>
                   ))}
@@ -250,7 +252,7 @@ export function Terms() {
 function PhotoCredit() {
   const p = photos.paripurna2015;
   return (
-    <p className="label-mono mt-6 text-[0.6rem] text-ivory/45">
+    <p className="label-mono mt-6 text-[0.6rem] text-white/55">
       Foto latar: {p.caption} {p.author} · {p.license}
     </p>
   );

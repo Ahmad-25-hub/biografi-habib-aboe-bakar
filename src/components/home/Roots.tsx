@@ -48,7 +48,7 @@ export function Roots() {
   );
 
   return (
-    <section id="akar" ref={ref} aria-labelledby="akar-title" className="relative bg-ivory text-night">
+    <section id="akar" ref={ref} aria-labelledby="akar-title" data-surface="light" className="relative bg-white text-night">
       <div className="container-x grid gap-14 py-28 lg:grid-cols-12 lg:gap-8 lg:py-44">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -61,12 +61,12 @@ export function Roots() {
             <div aria-hidden="true" className="mt-10 overflow-hidden lg:mt-14">
               <p
                 data-year
-                className="text-outline font-display text-[clamp(6.5rem,17vw,16rem)] leading-[0.82] tracking-[-0.03em] text-bronze/70"
+                className="text-outline [--outline:1.25px] lg:[--outline:1.75px] font-display text-[clamp(6.5rem,17vw,16rem)] leading-[0.82] tracking-[-0.03em] text-orange"
               >
                 1964
               </p>
             </div>
-            <p className="label-mono mt-6 text-night/55">Jakarta · 6°12′ LS · 106°49′ BT</p>
+            <p className="label-mono mt-6 text-night/60">Jakarta · 6°12′ LS · 106°49′ BT</p>
           </div>
         </div>
 
@@ -78,16 +78,16 @@ export function Roots() {
 
           <div data-list className="relative mt-16 pl-8 sm:pl-12">
             <span aria-hidden="true" className="absolute bottom-3 left-0 top-3 w-px bg-night/12" />
-            <span data-progress aria-hidden="true" className="absolute bottom-3 left-0 top-3 w-px origin-top bg-bronze" />
+            <span data-progress aria-hidden="true" className="absolute bottom-3 left-0 top-3 w-px origin-top bg-orange" />
             <ol aria-label="Riwayat pendidikan">
             {education.map((item) => (
               <li key={item.school} data-row className="border-t border-night/12 py-9 first:border-t-0 first:pt-0">
                 <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-8 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-bronze bg-ivory sm:-left-12"
+                    className="absolute -left-8 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-orange bg-white sm:-left-12"
                   />
-                  <p className="font-display text-[2.6rem] leading-none text-bronze">{item.year}</p>
+                  <p className="font-display text-[2.6rem] leading-none text-orange">{item.year}</p>
                 </div>
                 <h3 className="mt-4 font-display text-[1.75rem] leading-tight">{item.school}</h3>
                 <p className="mt-3 max-w-md leading-relaxed text-night/70">{item.detail}</p>

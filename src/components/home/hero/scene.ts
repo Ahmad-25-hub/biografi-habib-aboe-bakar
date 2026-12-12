@@ -21,7 +21,7 @@ export type HeroLight = {
   rim: number;
   /** Cahaya utama di wajah. */
   key: number;
-  /** Panjang benang emas yang sudah terurai. */
+  /** Panjang benang cahaya yang sudah terurai. */
   threads: number;
   /** Kemajuan gulir keluar dari hero. */
   scroll: number;

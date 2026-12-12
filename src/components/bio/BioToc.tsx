@@ -34,10 +34,10 @@ export function BioToc() {
               aria-current={current ? "location" : undefined}
               className={cn(
                 "-ml-px flex gap-3 border-l-2 py-1.5 pl-5 text-[0.92rem] leading-snug transition-colors duration-300",
-                current ? "border-bronze font-medium text-night" : "border-transparent text-night/55 hover:text-night",
+                current ? "border-orange font-medium text-night" : "border-transparent text-night/60 hover:text-night",
               )}
             >
-              <span className="label-mono pt-[0.2rem] text-[0.6rem] text-bronze">{String(i + 1).padStart(2, "0")}</span>
+              <span className="label-mono pt-[0.2rem] text-[0.6rem] text-orange-deep">{String(i + 1).padStart(2, "0")}</span>
               {s.label}
             </a>
           </li>
@@ -51,7 +51,7 @@ export function BioToc() {
       <details className="group border-y border-night/12 py-4 lg:hidden">
         <summary className="label-mono flex cursor-pointer list-none items-center justify-between text-night/70 [&::-webkit-details-marker]:hidden">
           Daftar isi
-          <span aria-hidden="true" className="text-bronze transition-transform duration-300 group-open:rotate-45">
+          <span aria-hidden="true" className="text-orange-deep transition-transform duration-300 group-open:rotate-45">
             +
           </span>
         </summary>
@@ -60,7 +60,7 @@ export function BioToc() {
         </nav>
       </details>
       <nav aria-label="Daftar isi" className="hidden lg:sticky lg:top-28 lg:block">
-        <p className="label-mono mb-6 text-bronze">Daftar isi</p>
+        <p className="label-mono mb-6 text-orange-deep">Daftar isi</p>
         {list}
       </nav>
     </>

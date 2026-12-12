@@ -46,7 +46,7 @@ export const photos = {
     author: "Komisi Pemilihan Umum (KPU)",
     license: "Domain publik",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:KPU_Habib_Aboe_Bakar_Al-Habsyi.jpg",
-    changes: "Latar belakang dihapus, warna dan ukuran disesuaikan.",
+    changes: "Latar belakang dihapus dan diganti warna polos; warna dan ukuran disesuaikan.",
     category: "tokoh",
   },
   potret2014: {

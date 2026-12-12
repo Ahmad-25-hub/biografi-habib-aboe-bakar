@@ -25,7 +25,7 @@ export default function LiniMasaPage() {
           </p>
         }
       />
-      <div className="bg-ivory text-night">
+      <div data-surface="light" className="bg-white text-night">
         <div className="container-x pb-28 pt-10 lg:pb-40 lg:pt-14">
           <TimelineExplorer />
           <div className="mt-24 border-t border-night/12 pt-10">

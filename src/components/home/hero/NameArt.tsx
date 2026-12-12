@@ -27,7 +27,7 @@ const arrangements: { className: string; viewBox: string; name: Line[]; small: L
       { text: "Alhabsyi", x: 187, y: 188, anchor: "middle" },
     ],
     small: [
-      { text: "Habib", x: 8, y: 23, size: 30 },
+      { text: "Habib", x: 1, y: 22, size: 24 },
       { text: "S.E.", x: 366, y: 188, size: 22, anchor: "end" },
     ],
   },
@@ -39,7 +39,7 @@ export function NameArt() {
       {arrangements.map(({ className, viewBox, name, small }) => (
         <span key={viewBox} className={cn("relative", className)}>
           <span data-depth="outline" className="block">
-            <svg data-hero data-outline viewBox={viewBox} className="hero-outline block w-full overflow-visible font-display text-ivory">
+            <svg data-hero data-outline viewBox={viewBox} className="hero-outline block w-full overflow-visible font-display text-white">
               {name.map((line) => (
                 <text
                   key={line.text}
@@ -59,17 +59,19 @@ export function NameArt() {
           </span>
           <span data-depth="fill" className="absolute inset-0 block">
             <svg data-hero data-fill viewBox={viewBox} className="hero-wipe block w-full overflow-visible font-display">
-              <g className="fill-ivory">
+              <g className="fill-white">
                 {name.map((line) => (
                   <text key={line.text} x={line.x} y={line.y} textAnchor={line.anchor} fontSize={100} letterSpacing={-2}>
                     {line.text}
                   </text>
                 ))}
               </g>
-              <g className="fill-gold-soft">
+              <g>
                 {small.map((line) => (
                   <text
                     key={line.text}
+                    // Gelar jatuh di atas pijar oranye, jadi putih; sapaan ada di sisi gelap.
+                    className={line.text === "Habib" ? "fill-orange" : "fill-white/85"}
                     x={line.x}
                     y={line.y}
                     textAnchor={line.anchor}

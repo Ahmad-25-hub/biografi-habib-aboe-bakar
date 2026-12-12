@@ -95,7 +95,7 @@ export function Organizations() {
   );
 
   return (
-    <section id="organisasi" ref={ref} aria-labelledby="organisasi-title" className="relative overflow-clip bg-paper text-night">
+    <section id="organisasi" ref={ref} aria-labelledby="organisasi-title" data-surface="light" className="relative overflow-clip bg-paper text-night">
       <div ref={pinRef} className="relative lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center">
         <div
           ref={trackRef}
@@ -112,8 +112,8 @@ export function Organizations() {
               Sebelum dikenal di panggung politik, ia lebih dulu belajar memimpin di organisasi. Antara 1980 dan 1988,
               namanya tercatat di tiga organisasi kepanduan dan pelajar di Jakarta.
             </p>
-            <p aria-hidden="true" className="label-mono mt-12 hidden items-center gap-3 text-night/45 lg:motion-safe:flex">
-              Gulir untuk menelusuri <span className="text-bronze">→</span>
+            <p aria-hidden="true" className="label-mono mt-12 hidden items-center gap-3 text-night/60 lg:motion-safe:flex">
+              Gulir untuk menelusuri <span className="text-orange-deep">→</span>
             </p>
           </div>
 
@@ -126,13 +126,13 @@ export function Organizations() {
               <div aria-hidden="true" className="overflow-hidden">
                 <p
                   data-panel-year
-                  className="text-outline whitespace-nowrap font-display text-[clamp(3.4rem,6.2vw,7rem)] leading-none tracking-[-0.02em] text-bronze"
+                  className="text-outline lg:[--outline:1.25px] whitespace-nowrap font-display text-[clamp(3.4rem,6.2vw,7rem)] leading-none tracking-[-0.02em] text-orange"
                 >
                   {org.years}
                 </p>
               </div>
               <div>
-                <p className="label-mono text-bronze">
+                <p className="label-mono text-orange-deep">
                   {String(i + 1).padStart(2, "0")} — {org.years}
                 </p>
                 <h3 className="mt-4 font-display text-display-sm">{org.name}</h3>
@@ -159,7 +159,7 @@ export function Organizations() {
 
         <div aria-hidden="true" className="absolute inset-x-(--pad-x) bottom-10 hidden lg:motion-safe:block">
           <div className="h-px w-full bg-night/12">
-            <span data-org-progress className="block h-px w-full origin-left bg-bronze" />
+            <span data-org-progress className="block h-px w-full origin-left bg-orange" />
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ const archive: Photo[] = [photos.potret2014, photos.komisi2016, photos.komisi201
 /** Keluarga (singkat, sesuai sumber resmi) dan cuplikan arsip visual. */
 export function Family() {
   return (
-    <section id="keluarga" aria-labelledby="keluarga-title" className="relative bg-ivory text-night">
+    <section id="keluarga" aria-labelledby="keluarga-title" data-surface="light" className="relative bg-white text-night">
       <div className="container-x py-28 lg:py-44">
         <div className="mx-auto max-w-4xl text-center">
           <SectionLabel tone="light" className="justify-center">
@@ -22,7 +22,7 @@ export function Family() {
           <h2 id="keluarga-title" className="sr-only">
             Keluarga
           </h2>
-          <ArchMark className="mx-auto mt-10 h-14 w-10 text-bronze" />
+          <ArchMark className="mx-auto mt-10 h-14 w-10 text-orange" />
           <SplitReveal as="p" className="mt-10 font-display text-display-md">
             Di luar gedung parlemen, ia adalah suami dari Fitrita Hasan, ayah dari empat anak, dan kakek dari delapan cucu.
           </SplitReveal>
@@ -40,7 +40,7 @@ export function Family() {
             {archive.map((p) => (
               <li key={p.id} data-fade>
                 <TransitionLink href={`/galeri#${p.id}`} label="Galeri" className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-sand outline-1 -outline-offset-1 outline-night/10">
                     <Image
                       src={p.src}
                       alt={p.alt}
@@ -52,7 +52,7 @@ export function Family() {
                       style={p.focus ? { objectPosition: p.focus } : undefined}
                     />
                   </div>
-                  <p className="label-mono mt-4 text-[0.6rem] text-bronze">{p.year}</p>
+                  <p className="label-mono mt-4 text-[0.6rem] text-orange-deep">{p.year}</p>
                   <p className="mt-1.5 text-[0.9rem] leading-snug text-night/75 transition-colors group-hover:text-night">
                     {p.caption}
                   </p>

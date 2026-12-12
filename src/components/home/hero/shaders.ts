@@ -25,10 +25,10 @@ vec4 toClip(vec2 p) {
 `;
 
 const COLOR = /* glsl */ `
-const vec3 INK   = vec3(.00037, .00100, .00370);  // --color-ink
-const vec3 NIGHT = vec3(.00099, .00293, .01040);  // --color-night
-const vec3 BLUE  = vec3(.0100, .0310, .0880);
-const vec3 AMBER = vec3(.4200, .1950, .0500);
+const vec3 INK   = vec3(.00099, .00080, .00080);  // --color-ink
+const vec3 NIGHT = vec3(.00293, .00259, .00226);  // --color-night
+const vec3 PALE  = vec3(.0260, .0245, .0234);
+const vec3 EMBER = vec3(1.700, .1750, .0030);
 vec3 toScreen(vec3 c) { return pow(c / (1. + c * .18), vec3(1. / 2.2)); }
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -38,7 +38,7 @@ float hash(vec2 p) {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  1. Kabut cahaya: biru malam di kiri, kuningan di kanan              */
+/*  1. Kabut cahaya: putih redup di kiri, oranye di kanan               */
 /*     Dirender kecil ke tekstur, lalu dibentangkan ke seluruh layar.   */
 /* ------------------------------------------------------------------ */
 
@@ -76,10 +76,10 @@ void main() {
   float haze = .10 + 2.5 * smoke * smoke * smoke + .35 * smoke;
 
   vec3 c = INK;
-  c += BLUE * haze * pool(q, vec2(-.30 + .03 * u_pointer.x, .04), vec2(.34, .40)) * (1. - .30 * u_pointer.x) * u_back;
+  c += PALE * haze * pool(q, vec2(-.30 + .03 * u_pointer.x, .04), vec2(.34, .40)) * (1. - .30 * u_pointer.x) * u_back;
   // Sumber cahaya ada tepat di balik kepala: inti yang rapat, lalu pijar yang melebar.
   vec2 lamp = vec2(.15 + .05 * u_pointer.x, .02 + .04 * u_pointer.y);
-  c += AMBER * (.60 * pool(q, lamp, vec2(.145, .22)) * (.35 + .85 * haze) + .24 * haze * pool(q, lamp + vec2(.09, 0), vec2(.28, .36)))
+  c += EMBER * (.60 * pool(q, lamp, vec2(.145, .22)) * (.35 + .85 * haze) + .24 * haze * pool(q, lamp + vec2(.09, 0), vec2(.28, .36)))
      * (1. + .18 * u_pointer.x) * u_back;
   vec2 rimless = v_px / u_view - .5;
   c *= 1. - .62 * smoothstep(.22, .72, length(rimless * vec2(1., .86)));
@@ -98,7 +98,7 @@ void main() {
 }`;
 
 /* ------------------------------------------------------------------ */
-/*  2. Benang emas: seikat helai yang terpilin di balik sosok           */
+/*  2. Benang cahaya: seikat helai yang terpilin di balik sosok         */
 /* ------------------------------------------------------------------ */
 
 const THREAD = /* glsl */ `
@@ -130,9 +130,10 @@ float threadLight(vec2 px, float depth) {
   float ends = smoothstep(-.02, .12, n.x) * smoothstep(1.02, .88, n.x);
   return (.22 + .78 * depth * depth) * (.50 + .95 * exp(-dot(d, d) * 5.)) * ends;
 }
-const vec3 STEEL = vec3(.30, .42, .66);
-const vec3 GILT  = vec3(.93, .70, .38);
-vec3 threadTint(float x, float tone) { return mix(STEEL, GILT, smoothstep(.10, .62, x + (tone - .5) * .34)); }
+// Dari putih di kiri ke oranye di kanan (warna layar, bukan linear).
+const vec3 CHALK = vec3(.82, .80, .77);
+const vec3 FLAME = vec3(1., .36, .05);
+vec3 threadTint(float x, float tone) { return mix(CHALK, FLAME, smoothstep(.10, .62, x + (tone - .5) * .34)); }
 `;
 
 export const threadVert = /* glsl */ `${HEAD}${CAMERA}${THREAD}
@@ -176,7 +177,7 @@ void main() {
   vec2 p = threadPx(t, a_seed, depth);
   float drawn = smoothstep(0., .1, u_threads * 1.1 - t);
   float twinkle = .65 + .35 * sin(u_time * (1. + a_node.y * 60.) + a_node.x * 40.);
-  v_light = mix(threadTint(p.x / u_view.x, a_seed.z), vec3(1., .93, .80), .45)
+  v_light = mix(threadTint(p.x / u_view.x, a_seed.z), vec3(1., .92, .86), .45)
           * threadLight(p, depth) * twinkle * drawn * (1. + .5 * u_scroll) * 1.35;
   gl_PointSize = a_node.z * (.5 + depth) * u_dpr * (1. + u_scroll * 1.6);
   gl_Position = toClip(p);
@@ -243,30 +244,31 @@ void main() {
   float wrap = pow(clamp((dot(n, toLamp) + .20) / 1.20, 0., 1.), 1.7);
   vec2 off = (at - face - vec2(-.03 + .07 * u_pointer.x, .02 - .05 * u_pointer.y)) / vec2(.40, .36);
   float pool = exp(-dot(off, off));
-  vec3 lamp = vec3(1., .890, .690) * wrap * pool * 1.46;
+  vec3 lamp = vec3(1., .925, .800) * wrap * pool * 1.46;
 
-  // Isian biru yang sangat tipis supaya sisi gelap tetap berbentuk.
-  vec3 fill = vec3(.30, .46, .86) * (.055 + .05 * max(n.y, 0.)) + vec3(.05) * pool;
+  // Isian putih yang sangat tipis supaya sisi gelap tetap berbentuk.
+  vec3 fill = vec3(.47, .455, .44) * (.055 + .05 * max(n.y, 0.)) + vec3(.05) * pool;
   vec3 c = albedo * (lamp * u_key + fill * mix(.45, 1., u_key) * max(u_rim, u_key));
 
-  // Cahaya tepi dari belakang: kuningan di kanan, biru di kiri.
+  // Cahaya tepi dari belakang: oranye di kanan, putih di kiri.
   float graze = pow(1. - n.z, 2.1);
   vec2 side = normalize(n.xy + 1e-4);
   float right = max(dot(side, vec2(.924, .383)), 0.);
   float left = max(dot(side, vec2(-.940, .342)), 0.);
-  vec3 rim = vec3(1., .60, .23) * right * right * (1.25 + .55 * u_pointer.x)
-           + vec3(.26, .48, 1.) * left * left * (.72 - .34 * u_pointer.x);
+  vec3 rim = vec3(1.2, .33, .05) * right * right * (1.25 + .55 * u_pointer.x)
+           + vec3(.80, .76, .72) * left * left * (.72 - .34 * u_pointer.x);
   c += rim * graze * (.012 + albedo * 1.15) * u_rim * mix(1., .55, cloth);
 
-  // Garis tipis di siluet: tepi yang berbatasan langsung dengan sumber cahaya.
+  // Garis tipis di siluet: tepi yang berbatasan langsung dengan sumber cahaya, hampir putih
+  // supaya tetap terlihat di depan pijar oranye.
   // Paling kuat di dekat lampu di balik kepala, lalu memudar di sepanjang peci dan bahu.
   vec2 toBack = (v_uv - vec2(.665 + .02 * u_pointer.x, .285 + .05 * u_pointer.y)) / vec2(.20, .24);
   float close = exp(-dot(toBack, toBack));
   float hair = 1. - texture(u_photo, v_uv + vec2(.0017, -.0008)).a;
   float halo = 1. - texture(u_photo, v_uv + vec2(.0052, -.0022), 2.).a;
   float cool = 1. - texture(u_photo, v_uv + vec2(-.0024, -.0016)).a;
-  c += (vec3(1., .64, .28) * (hair * hair * (.07 + 1.30 * close) + halo * halo * halo * .30 * close) * (1.1 + .5 * u_pointer.x)
-      + vec3(.30, .50, 1.) * cool * cool * .13 * (1. - .4 * u_pointer.x) * (1. - smoothstep(.2, .6, v_uv.y))) * u_rim;
+  c += (vec3(1.5, .80, .40) * (hair * hair * (.07 + 1.30 * close) + halo * halo * halo * .30 * close) * (1.1 + .5 * u_pointer.x)
+      + vec3(.52, .49, .47) * cool * cool * .30 * (1. - .4 * u_pointer.x) * (1. - smoothstep(.2, .6, v_uv.y))) * u_rim;
 
   // Benang emas pada batik menyala saat tersapu cahaya.
   float gold = cloth * smoothstep(.07, .34, dot(albedo, LUMA)) * smoothstep(.30, .58, albedo.g / (albedo.r + .02))
@@ -276,7 +278,7 @@ void main() {
   vec2 near = (at - u_lantern.xy) / .15;
   float lantern = exp(-dot(near, near)) * u_lantern.z;
   float glint = .55 + .45 * pow(max(dot(n, normalize(toLamp + vec3(0, 0, 1))), 0.), 10.);
-  c += vec3(1., .74, .36) * gold * glint * (.09 + .60 * band + 1.2 * lantern) * u_key;
+  c += vec3(1., .46, .12) * gold * glint * (.09 + .60 * band + 1.2 * lantern) * u_key;
   c += albedo * lantern * .55 * u_key;
 
   // Badan tenggelam ke gelap, memberi tempat bagi nama di depannya.
@@ -287,7 +289,7 @@ void main() {
   float leave = smoothstep(.05, .75, u_scroll);
   vec2 heart = (v_uv - vec2(.5, .66)) / vec2(.34, .30);
   float shimmer = .30 + .70 * pow(.5 + .5 * sin(sweep * 11. - u_time * 1.1 + at.y * 5.), 2.);
-  c = c * (1. - .88 * leave) + vec3(1., .56, .19) * gold * glint * shimmer * exp(-dot(heart, heart)) * leave * 1.5;
+  c = c * (1. - .88 * leave) + vec3(1., .30, .04) * gold * glint * shimmer * exp(-dot(heart, heart)) * leave * 1.5;
 
   float a = photo.a * (1. - smoothstep(.55, .96, u_scroll));
   o = vec4(toScreen(c) * a, a);
@@ -311,7 +313,7 @@ void main() {
   float edge = smoothstep(0., .12, p.y) * smoothstep(1., .86, p.y);
   float twinkle = .70 + .30 * sin(u_time * .7 + a_look.z * 25.);
   v_soft = smoothstep(6., 18., a_spot.w);
-  v_light = mix(vec3(.62, .72, .95), vec3(1., .72, .36), a_look.y) * a_look.x * edge * twinkle * u_back
+  v_light = mix(vec3(.82, .80, .78), vec3(1., .40, .08), a_look.y) * a_look.x * edge * twinkle * u_back
           * (1. - smoothstep(.55, 1., u_scroll));
   gl_PointSize = a_spot.w * u_dpr * (1. + u_scroll * a_spot.z);
   gl_Position = toClip(camera(p * u_view, .6 + 2.6 * a_spot.z));

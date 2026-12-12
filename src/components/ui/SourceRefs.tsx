@@ -9,7 +9,7 @@ export function SourceRefs({ ids, className, tone = "dark", prefix = "Sumber" }:
   const list = ids.map((id) => sourceById[id]).filter(Boolean);
   if (!list.length) return null;
   return (
-    <p className={cn("label-mono text-[0.6rem]", tone === "dark" ? "text-ivory/50" : "text-night/55", className)}>
+    <p className={cn("label-mono text-[0.6rem]", tone === "dark" ? "text-white/55" : "text-night/60", className)}>
       {prefix}:{" "}
       {list.map((s, i) => (
         <span key={s.id}>

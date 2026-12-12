@@ -11,12 +11,12 @@ export function BackToTop() {
         if (lenis) lenis.scrollTo(0, { duration: 1.6 });
         else window.scrollTo({ top: 0, behavior: "smooth" });
       }}
-      className="label-mono group inline-flex items-center gap-3 text-ivory/70 transition-colors hover:text-ivory"
+      className="label-mono group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-white/70 transition-colors hover:text-white"
     >
       Kembali ke atas
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/25 transition-all duration-500 ease-cine group-hover:-translate-y-1 group-hover:border-gold group-hover:text-gold"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 transition-all duration-500 ease-cine group-hover:-translate-y-1 group-hover:border-orange group-hover:text-orange"
       >
         ↑
       </span>

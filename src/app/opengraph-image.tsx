@@ -17,6 +17,9 @@ const portraitSrc = `data:image/png;base64,${portrait.toString("base64")}`;
 export default function OpengraphImage() {
   const archW = 330;
   const archH = 560;
+  // Potret sedikit lebih besar dari lengkungnya; emblem di dada jatuh di luar tepi bawah gambar.
+  const portraitW = archW * 1.22;
+  const portraitH = (portraitW * 1305) / 879;
   return new ImageResponse(
     (
       <div
@@ -25,35 +28,34 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: "#0b1220",
-          color: "#f3ede2",
+          background: "#121110",
+          color: "#fdfcfa",
           fontFamily: "Instrument Serif",
         }}
       >
         <div
           style={{
             position: "absolute",
-            right: -120,
-            top: -80,
-            width: 760,
-            height: 760,
-            borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(194,162,106,0.22) 0%, rgba(194,162,106,0) 65%)",
+            left: 0,
+            top: 0,
+            width: "100%",
+            height: "100%",
+            background: "radial-gradient(circle at 921px 300px, rgba(254,80,0,0.34) 0%, rgba(254,80,0,0) 48%)",
           }}
         />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 0 72px 80px", width: 720 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 5, color: "#c2a26a" }}>
-            <div style={{ width: 44, height: 1, background: "#c2a26a" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 5, color: "#fe5000" }}>
+            <div style={{ width: 44, height: 1, background: "#fe5000" }} />
             PROFIL &amp; BIOGRAFI
           </div>
-          <div style={{ display: "flex", marginTop: 34, fontSize: 64, fontStyle: "italic", color: "#dcc493", lineHeight: 1 }}>Habib</div>
+          <div style={{ display: "flex", marginTop: 34, fontSize: 64, fontStyle: "italic", color: "#fe5000", lineHeight: 1 }}>Habib</div>
           <div style={{ display: "flex", fontSize: 128, lineHeight: 0.9, letterSpacing: -2 }}>Aboe Bakar</div>
           <div style={{ display: "flex", alignItems: "flex-start", fontSize: 128, lineHeight: 0.98, letterSpacing: -2 }}>
             Alhabsyi
-            <span style={{ fontSize: 26, letterSpacing: 4, marginTop: 18, marginLeft: 12, color: "rgba(243,237,226,0.6)" }}>S.E.</span>
+            <span style={{ fontSize: 26, letterSpacing: 4, marginTop: 18, marginLeft: 12, color: "rgba(253,252,250,0.6)" }}>S.E.</span>
           </div>
-          <div style={{ display: "flex", marginTop: 34, fontSize: 30, color: "rgba(243,237,226,0.72)" }}>
+          <div style={{ display: "flex", marginTop: 34, fontSize: 30, color: "rgba(253,252,250,0.76)" }}>
             Anggota DPR RI dari Kalimantan Selatan sejak 2004
           </div>
         </div>
@@ -67,7 +69,7 @@ export default function OpengraphImage() {
             height: archH + 18,
             borderTopLeftRadius: 9999,
             borderTopRightRadius: 9999,
-            border: "1.5px solid rgba(194,162,106,0.75)",
+            border: "1.5px solid rgba(254,80,0,0.9)",
             borderBottom: "none",
             display: "flex",
           }}
@@ -83,15 +85,15 @@ export default function OpengraphImage() {
             borderTopRightRadius: archW / 2,
             overflow: "hidden",
             display: "flex",
-            background: "linear-gradient(180deg, #1d2a45 0%, #111b30 60%, #0b1220 100%)",
+            background: "linear-gradient(180deg, #fe5000 0%, #c23d00 58%, #121110 100%)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           <img
             src={portraitSrc}
-            width={archW * 1.111}
-            height={(archW * 1.111 * 1305) / 879}
-            style={{ position: "absolute", bottom: 0, left: -archW * 0.0555 }}
+            width={portraitW}
+            height={portraitH}
+            style={{ position: "absolute", bottom: -88, left: (archW - portraitW) / 2 }}
           />
           <div
             style={{
@@ -99,8 +101,8 @@ export default function OpengraphImage() {
               left: 0,
               right: 0,
               bottom: 0,
-              height: 200,
-              background: "linear-gradient(0deg, #0b1220 0%, rgba(11,18,32,0) 100%)",
+              height: 190,
+              background: "linear-gradient(0deg, #121110 0%, rgba(18,17,16,0) 100%)",
             }}
           />
         </div>

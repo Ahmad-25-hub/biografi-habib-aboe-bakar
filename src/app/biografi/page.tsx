@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 function Section({ id, index, title, children }: { id: string; index: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-judul`} className="scroll-mt-28 border-t border-night/12 pt-12 first:border-t-0 first:pt-0">
-      <p className="label-mono text-bronze">{index}</p>
+      <p className="label-mono text-orange-deep">{index}</p>
       <h2 id={`${id}-judul`} className="mt-4 font-display text-display-sm text-night">
         {title}
       </h2>
@@ -72,7 +72,7 @@ export default function BiografiPage() {
         }
         aside={
           <figure className="mx-auto w-full max-w-[15rem] lg:ml-auto lg:mr-0">
-            <div className="arch-clip relative aspect-[3/4] bg-navy">
+            <div className="arch-clip relative aspect-[3/4] bg-coal">
               <Image
                 src={portrait.src}
                 alt={portrait.alt}
@@ -87,17 +87,17 @@ export default function BiografiPage() {
           </figure>
         }
       >
-        <dl data-intro-fade className="mt-16 grid border-t border-ivory/12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+        <dl data-intro-fade className="mt-16 grid border-t border-white/12 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           {factSheet.map((f) => (
-            <div key={f.label} className="border-b border-ivory/12 py-5 pr-6">
-              <dt className="label-mono text-[0.6rem] text-ivory/45">{f.label}</dt>
-              <dd className="mt-2 font-display text-[1.3rem] leading-snug text-ivory">{f.value}</dd>
+            <div key={f.label} className="border-b border-white/12 py-5 pr-6">
+              <dt className="label-mono text-[0.6rem] text-white/55">{f.label}</dt>
+              <dd className="mt-2 font-display text-[1.3rem] leading-snug text-white">{f.value}</dd>
             </div>
           ))}
         </dl>
       </PageIntro>
 
-      <div className="bg-ivory text-night">
+      <div data-surface="light" className="bg-white text-night">
         <div className="container-x grid gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-32">
           <aside className="lg:col-span-3">
             <BioToc />
@@ -105,7 +105,7 @@ export default function BiografiPage() {
 
           <article id="artikel" className="space-y-14 lg:col-span-7 lg:col-start-5">
             <Section id="masa-kecil" index="01" title="Masa kecil dan pendidikan">
-              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-display first-letter:text-[4.6rem] first-letter:leading-[0.78] first-letter:text-bronze">
+              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-display first-letter:text-[4.6rem] first-letter:leading-[0.78] first-letter:text-orange">
                 Habib Aboe Bakar Alhabsyi lahir di Jakarta pada 15 Oktober 1964.
                 <Cite ids={["fpks-profil"]} /> Riwayat pendidikannya, sebagaimana tercatat dalam daftar riwayat hidup resmi
                 di MPR RI, dimulai dari SDN 03 Pagi (lulus 1979), berlanjut ke SMP Negeri 18 Jakarta (lulus 1982), lalu SMA
@@ -229,7 +229,7 @@ export default function BiografiPage() {
             </Section>
 
             <section id="catatan" aria-labelledby="catatan-judul" className="scroll-mt-28 border-t border-night/12 pt-12">
-              <p className="label-mono text-bronze">09</p>
+              <p className="label-mono text-orange-deep">09</p>
               <h2 id="catatan-judul" className="mt-4 font-display text-display-sm">
                 Catatan
               </h2>
@@ -243,7 +243,7 @@ export default function BiografiPage() {
                       data-fade
                       className="grid scroll-mt-28 grid-cols-[2.25rem_1fr] gap-3 text-[0.95rem] leading-relaxed"
                     >
-                      <span className="font-mono text-[0.8rem] text-bronze">{i + 1}.</span>
+                      <span className="font-mono text-[0.8rem] text-orange-deep">{i + 1}.</span>
                       <span className="text-night/75">
                         {s.publisher}. “{s.title}.” {s.date}.{" "}
                         <a

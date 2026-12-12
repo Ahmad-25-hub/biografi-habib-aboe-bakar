@@ -24,7 +24,7 @@ export default function GaleriPage() {
           </p>
         }
       />
-      <div className="bg-ivory text-night">
+      <div data-surface="light" className="bg-white text-night">
         <div className="container-x pb-28 pt-14 lg:pb-40 lg:pt-20">
           <GalleryGrid />
           <div className="mt-16 flex flex-col gap-6 border-t border-night/12 pt-10 sm:flex-row sm:items-center sm:justify-between">

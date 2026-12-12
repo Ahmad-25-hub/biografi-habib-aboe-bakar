@@ -21,7 +21,7 @@ export function ReadingProgress({ target }: { target: string }) {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-gold" />
+      <div ref={bar} className="h-full origin-left scale-x-0 bg-orange" />
     </div>
   );
 }

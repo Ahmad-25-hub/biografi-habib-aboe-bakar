@@ -98,10 +98,10 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         ref={curtainRef}
         aria-hidden="true"
         style={{ visibility: "hidden" }}
-        className="fixed inset-0 z-[80] flex items-center justify-center bg-night text-ivory"
+        className="fixed inset-0 z-[80] flex items-center justify-center bg-night text-white"
       >
         <div className="flex flex-col items-center gap-6">
-          <ArchMark className="h-10 w-8 text-gold" />
+          <ArchMark className="h-10 w-8 text-orange" />
           <p className="font-display text-display-sm italic">{label}</p>
         </div>
       </div>

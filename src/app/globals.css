@@ -4,17 +4,20 @@
 /*  Design tokens                                                      */
 /* ------------------------------------------------------------------ */
 @theme {
-  --color-ink: #070b14;
-  --color-night: #0b1220;
-  --color-navy: #111b30;
-  --color-navy-2: #1a2640;
-  --color-ivory: #f3ede2;
-  --color-paper: #e9e1d2;
-  --color-sand: #d6c8ae;
-  --color-gold: #c2a26a;
-  --color-gold-soft: #dcc493;
-  --color-bronze: #7a5a26;
-  --color-mist: #98a1b3;
+  /* Panggung: hitam netral. `night` juga warna teks di bagian terang. */
+  --color-ink: #0b0a0a;
+  --color-night: #121110;
+  --color-coal: #1f1d1c;
+
+  /* Bagian bacaan: putih sedikit hangat agar tidak silau. */
+  --color-white: #fdfcfa;
+  --color-paper: #f6f4f1;
+  --color-sand: #e6e2dc;
+
+  /* Oranye PKS, sama dengan yang dipakai pks.id. Hanya aksen: cahaya, garis, angka, tombol.
+     Di atas putih kontrasnya 3,2:1, jadi teks kecil di sana memakai `orange-deep`. */
+  --color-orange: #fe5000;
+  --color-orange-deep: #c23d00;
 
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
@@ -67,7 +70,7 @@
 
 @utility text-outline {
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-stroke: var(--outline, 1px) currentColor;
 }
 
 /* Bentuk lengkung via clip-path: memotong anak yang ditransformasi dengan andal. */
@@ -91,7 +94,7 @@
 
   html {
     background-color: var(--color-night);
-    color: var(--color-ivory);
+    color: var(--color-white);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -105,12 +108,12 @@
   }
 
   ::selection {
-    background-color: var(--color-gold);
+    background-color: var(--color-orange);
     color: var(--color-night);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-orange);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -169,7 +172,7 @@
   @variant tall {
     --name-w: min(88vw, 46rem);
     --foot: 11.5rem;
-    --chin: calc(100svh - var(--foot) - var(--name-w) * 0.49);
+    --chin: calc(100svh - var(--foot) - var(--name-w) * 0.5);
     --fig-h: min(190vw, (var(--chin) - 4.75rem) * 2.149);
 
     /* Ponsel sangat sempit: keterangan menjadi empat baris. */
@@ -211,8 +214,8 @@
 /* Tanpa WebGL, suasana yang sama dibentuk oleh dua gradien di belakang foto. */
 .hero-backdrop {
   background:
-    radial-gradient(44% 52% at 62% 37%, rgb(150 100 44 / 0.62), transparent 74%),
-    radial-gradient(48% 60% at 30% 42%, rgb(28 54 106 / 0.5), transparent 76%);
+    radial-gradient(44% 52% at 62% 37%, rgb(212 72 8 / 0.7), transparent 74%),
+    radial-gradient(48% 60% at 30% 42%, rgb(78 74 71 / 0.42), transparent 76%);
 }
 
 /* Badan tenggelam ke gelap, lalu menyatu dengan bagian berikutnya. */
@@ -220,8 +223,8 @@
   background: linear-gradient(
     to bottom,
     transparent calc(var(--chin) - 4svh),
-    rgb(7 11 20 / 0.34) calc(var(--chin) + 8svh),
-    rgb(9 15 27 / 0.72) calc(100% - var(--foot)),
+    rgb(11 10 10 / 0.34) calc(var(--chin) + 8svh),
+    rgb(15 14 13 / 0.72) calc(100% - var(--foot)),
     var(--color-night) 97%
   );
 }
@@ -301,6 +304,13 @@
   pointer-events: none;
   opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Warna header mengikuti bagian di bawahnya lewat JavaScript. Tanpa itu, header tinggal di awal halaman. */
+@media (scripting: none) {
+  .site-header {
+    position: absolute;
+  }
 }
 
 /* Elemen sticky yang turun mengikuti header saat header tampil. */

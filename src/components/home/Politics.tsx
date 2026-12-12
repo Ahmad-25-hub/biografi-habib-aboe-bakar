@@ -57,16 +57,16 @@ export function Politics() {
           </SplitReveal>
         </div>
         <FadeIn className="space-y-12 lg:col-span-5 lg:col-start-8 lg:pt-28">
-          <div data-fade className="grid grid-cols-[4.5rem_1fr] gap-6 border-t border-ivory/12 pt-6">
-            <p className="label-mono pt-1.5 text-gold">1999</p>
-            <p className="text-lead text-ivory/80">
+          <div data-fade className="grid grid-cols-[4.5rem_1fr] gap-6 border-t border-white/12 pt-6">
+            <p className="label-mono pt-1.5 text-orange">1999</p>
+            <p className="text-lead text-white/80">
               Pada tahun pemilu pertama era Reformasi, ia tercatat sebagai Wakil Sekretaris Jenderal DPP Partai Keadilan —
               partai yang kemudian berlanjut sebagai Partai Keadilan Sejahtera.
             </p>
           </div>
-          <div data-fade className="grid grid-cols-[4.5rem_1fr] gap-6 border-t border-ivory/12 pt-6">
-            <p className="label-mono pt-1.5 text-gold">2004</p>
-            <p className="text-lead text-ivory/80">
+          <div data-fade className="grid grid-cols-[4.5rem_1fr] gap-6 border-t border-white/12 pt-6">
+            <p className="label-mono pt-1.5 text-orange">2004</p>
+            <p className="text-lead text-white/80">
               Lima tahun kemudian, Pemilu 2004 mengantarnya ke Senayan sebagai wakil rakyat dari daerah pemilihan
               Kalimantan Selatan.
             </p>
@@ -82,7 +82,7 @@ export function Politics() {
         <p
           data-stage-word
           aria-hidden="true"
-          className="text-outline pointer-events-none absolute inset-0 flex select-none items-center justify-center font-display text-[23vw] leading-none tracking-[-0.03em] text-ivory/25"
+          className="text-outline pointer-events-none absolute inset-0 flex select-none items-center justify-center font-display text-[23vw] leading-none tracking-[-0.03em] text-white/25"
         >
           Senayan
         </p>
@@ -104,9 +104,9 @@ export function Politics() {
           <div data-stage-caption className="absolute inset-x-0 bottom-0">
             <div className="container-x flex flex-col gap-8 pb-10 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
               <div>
-                <p className="label-mono text-gold">Senayan, Jakarta</p>
-                <p className="mt-4 font-display text-display-xl text-ivory">1 Oktober 2004</p>
-                <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-ivory/80">
+                <SectionLabel tone="photo">Senayan, Jakarta</SectionLabel>
+                <p className="mt-4 font-display text-display-xl text-white">1 Oktober 2004</p>
+                <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-white/80">
                   Dilantik sebagai anggota Dewan Perwakilan Rakyat Republik Indonesia untuk periode 2004–2009.
                 </p>
               </div>

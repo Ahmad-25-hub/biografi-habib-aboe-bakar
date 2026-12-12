@@ -56,7 +56,7 @@ export function PageIntro({ eyebrow, title, lead, aside, children, className }: 
     <section ref={ref} className={cn("intro-pending relative overflow-clip bg-night pb-20 pt-36 lg:pb-28 lg:pt-48", className)}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_85%_10%,rgba(194,162,106,0.10),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_85%_10%,rgb(254_80_0/0.14),transparent_70%)]"
       />
       <div className="container-x relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
@@ -68,7 +68,7 @@ export function PageIntro({ eyebrow, title, lead, aside, children, className }: 
               {title}
             </h1>
             {lead && (
-              <div data-intro-fade className="mt-8 max-w-2xl text-lead text-ivory/75">
+              <div data-intro-fade className="mt-8 max-w-2xl text-lead text-white/75">
                 {lead}
               </div>
             )}

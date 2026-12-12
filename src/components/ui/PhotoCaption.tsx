@@ -15,8 +15,8 @@ type Props = {
 export function PhotoCaption({ photo, tone = "dark", className, showCaption = true, as: Tag = "figcaption" }: Props) {
   return (
     <Tag className={cn("flex flex-col gap-1.5 text-[0.8rem] leading-relaxed", className)}>
-      {showCaption && <span className={tone === "dark" ? "text-ivory/70" : "text-night/70"}>{photo.caption}</span>}
-      <span className={cn("label-mono text-[0.6rem]", tone === "dark" ? "text-ivory/50" : "text-night/55")}>
+      {showCaption && <span className={tone === "dark" ? "text-white/70" : "text-night/70"}>{photo.caption}</span>}
+      <span className={cn("label-mono text-[0.6rem]", tone === "dark" ? "text-white/55" : "text-night/60")}>
         Foto: {photo.author} · {photo.license} ·{" "}
         <TransitionLink
           href={`/sumber#${photo.id}`}

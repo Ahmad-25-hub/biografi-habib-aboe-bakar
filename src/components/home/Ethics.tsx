@@ -13,7 +13,7 @@ import { SourceRefs } from "@/components/ui/SourceRefs";
 export function Ethics() {
   const photo = photos.komisi2018;
   return (
-    <section id="marwah" aria-labelledby="marwah-title" className="relative bg-ivory text-night">
+    <section id="marwah" aria-labelledby="marwah-title" data-surface="light" className="relative bg-white text-night">
       <div className="container-x py-28 lg:py-44">
         <div className="grid gap-16 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">

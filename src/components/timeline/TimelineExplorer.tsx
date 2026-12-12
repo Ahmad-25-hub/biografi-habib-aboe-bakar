@@ -65,8 +65,13 @@ export function TimelineExplorer() {
 
   return (
     <div ref={ref}>
-      <div className="sticky-under-header sticky z-30 -mx-(--pad-x) border-b border-night/12 bg-ivory/95 px-(--pad-x) py-4 backdrop-blur-sm">
-        <div role="group" aria-label="Saring menurut kategori" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+      <div className="sticky-under-header sticky z-30 -mx-(--pad-x) border-b border-night/12 bg-white/95 px-(--pad-x) pb-5 pt-4 backdrop-blur-sm">
+        {/* Bantalan 6px memberi ruang bagi cincin fokus, yang kalau tidak akan terpotong area gulir. */}
+        <div
+          role="group"
+          aria-label="Saring menurut kategori"
+          className="-m-1.5 flex gap-2 overflow-x-auto p-1.5 [scrollbar-width:none]"
+        >
           {options.map((o) => {
             const active = filter === o.id;
             return (
@@ -77,11 +82,11 @@ export function TimelineExplorer() {
                 onClick={() => setFilter(o.id)}
                 className={cn(
                   "flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[0.88rem] transition-colors duration-300",
-                  active ? "border-night bg-night text-ivory" : "border-night/20 text-night/70 hover:border-night/50 hover:text-night",
+                  active ? "border-orange bg-orange text-night" : "border-night/20 text-night/70 hover:border-night/50 hover:text-night",
                 )}
               >
                 {o.label}
-                <span className={cn("font-mono text-[0.7rem]", active ? "text-gold-soft" : "text-bronze")}>{counts[o.id]}</span>
+                <span className={cn("font-mono text-[0.7rem]", active ? "text-night" : "text-orange-deep")}>{counts[o.id]}</span>
               </button>
             );
           })}
@@ -96,7 +101,7 @@ export function TimelineExplorer() {
         <span
           data-line-fill
           aria-hidden="true"
-          className="absolute bottom-0 left-[0.3rem] top-0 w-px origin-top bg-bronze lg:left-[calc(25%+0.3rem)]"
+          className="absolute bottom-0 left-[0.3rem] top-0 w-px origin-top bg-orange lg:left-[calc(25%+0.3rem)]"
         />
 
         <div key={filter} className="space-y-16 lg:space-y-24">
@@ -114,10 +119,10 @@ export function TimelineExplorer() {
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute left-[0.3rem] top-2 size-2.5 -translate-x-1/2 rounded-full border border-bronze bg-ivory"
+                      className="absolute left-[0.3rem] top-2 size-2.5 -translate-x-1/2 rounded-full border border-orange bg-white"
                     />
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <p className="label-mono text-bronze">{event.when}</p>
+                      <p className="label-mono text-orange-deep">{event.when}</p>
                       <span className="rounded-full border border-night/15 px-2.5 py-0.5 text-[0.72rem] text-night/60">
                         {labelOf[event.category]}
                       </span>

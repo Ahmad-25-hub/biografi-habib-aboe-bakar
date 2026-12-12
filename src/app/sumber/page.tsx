@@ -46,7 +46,7 @@ function Heading({ index, id, title, lead }: { index: string; id: string; title:
   return (
     <div className="lg:col-span-4">
       <div className="lg:sticky lg:top-28">
-        <p className="label-mono text-bronze">{index}</p>
+        <p className="label-mono text-orange-deep">{index}</p>
         <h2 id={id} className="mt-4 font-display text-display-md">
           {title}
         </h2>
@@ -70,14 +70,14 @@ export default function SumberPage() {
         }
       />
 
-      <div className="bg-ivory text-night">
+      <div data-surface="light" className="bg-white text-night">
         <div className="container-x space-y-28 py-20 lg:space-y-40 lg:py-32">
           <section aria-labelledby="metodologi" className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <Heading index="01" id="metodologi" title="Metodologi" />
             <FadeIn as="ol" className="border-t border-night/12 lg:col-span-7 lg:col-start-6">
               {principles.map((p, i) => (
                 <li key={p.title} data-fade className="grid grid-cols-[3rem_1fr] gap-4 border-b border-night/12 py-8">
-                  <span className="font-display text-[1.6rem] leading-none text-bronze">{i + 1}</span>
+                  <span className="font-display text-[1.6rem] leading-none text-orange">{i + 1}</span>
                   <div>
                     <h3 className="font-display text-[1.6rem] leading-tight">{p.title}</h3>
                     <p className="mt-3 leading-relaxed text-night/75">{p.body}</p>
@@ -97,7 +97,7 @@ export default function SumberPage() {
             <FadeIn as="ul" className="space-y-5 lg:col-span-7 lg:col-start-6">
               {withheld.map((w) => (
                 <li key={w} data-fade className="flex gap-5 leading-relaxed text-night/80">
-                  <span aria-hidden="true" className="mt-[0.75em] h-px w-6 shrink-0 bg-bronze" />
+                  <span aria-hidden="true" className="mt-[0.75em] h-px w-6 shrink-0 bg-orange" />
                   {w}
                 </li>
               ))}
@@ -120,8 +120,8 @@ export default function SumberPage() {
                     {sources
                       .filter((s) => s.kind === group.kind)
                       .map((s) => (
-                        <li key={s.id} id={s.id} className="scroll-mt-28 border-b border-night/12 py-6 target:bg-sand/40">
-                          <p className="label-mono text-[0.62rem] text-bronze">
+                        <li key={s.id} id={s.id} className="scroll-mt-28 border-b border-night/12 py-6 target:bg-orange/8">
+                          <p className="label-mono text-[0.62rem] text-orange-deep">
                             {s.publisher} · {s.date}
                           </p>
                           <a
@@ -131,7 +131,7 @@ export default function SumberPage() {
                             className="mt-2 block font-display text-[1.45rem] leading-snug text-night underline decoration-night/20 underline-offset-[6px] transition-colors hover:decoration-night"
                           >
                             {s.title}
-                            <span aria-hidden="true" className="ml-2 text-bronze">
+                            <span aria-hidden="true" className="ml-2 text-orange-deep">
                               ↗
                             </span>
                             <span className="sr-only"> (membuka tab baru)</span>
@@ -157,31 +157,31 @@ export default function SumberPage() {
                 <li
                   key={p.id}
                   id={p.id}
-                  className="grid scroll-mt-28 grid-cols-[5.5rem_1fr] gap-5 border-t border-night/12 py-7 first:border-t-0 first:pt-0 target:bg-sand/40 sm:grid-cols-[8rem_1fr] sm:gap-7"
+                  className="grid scroll-mt-28 grid-cols-[5.5rem_1fr] gap-5 border-t border-night/12 py-7 first:border-t-0 first:pt-0 target:bg-orange/8 sm:grid-cols-[8rem_1fr] sm:gap-7"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-sand outline-1 -outline-offset-1 outline-night/10">
                     <Image
                       src={p.src}
                       alt=""
                       fill
                       sizes="8rem"
                       quality={70}
-                      className={p.id === "potret-2023" ? "object-cover bg-navy" : "object-cover"}
+                      className={p.id === "potret-2023" ? "object-cover bg-orange" : "object-cover"}
                       style={p.focus ? { objectPosition: p.focus } : undefined}
                     />
                   </div>
                   <div>
-                    <p className="label-mono text-[0.6rem] text-bronze">
+                    <p className="label-mono text-[0.6rem] text-orange-deep">
                       {p.year} · {p.category === "tokoh" ? "Dokumentasi tokoh" : "Tempat & suasana"}
                     </p>
                     <p className="mt-2 font-display text-[1.3rem] leading-snug">{p.caption}</p>
                     <dl className="mt-3 grid gap-1 text-[0.88rem] leading-relaxed text-night/70">
                       <div className="flex flex-wrap gap-x-2">
-                        <dt className="text-night/45">Oleh:</dt>
+                        <dt className="text-night/60">Oleh:</dt>
                         <dd>{p.author}</dd>
                       </div>
                       <div className="flex flex-wrap gap-x-2">
-                        <dt className="text-night/45">Lisensi:</dt>
+                        <dt className="text-night/60">Lisensi:</dt>
                         <dd>
                           {p.licenseUrl ? (
                             <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-night/30 underline-offset-4 hover:decoration-night">
@@ -194,7 +194,7 @@ export default function SumberPage() {
                         </dd>
                       </div>
                       <div className="flex flex-wrap gap-x-2">
-                        <dt className="text-night/45">Perubahan:</dt>
+                        <dt className="text-night/60">Perubahan:</dt>
                         <dd>{p.changes}</dd>
                       </div>
                     </dl>
@@ -202,7 +202,7 @@ export default function SumberPage() {
                       href={p.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="label-mono mt-3 inline-block text-[0.62rem] text-bronze underline decoration-bronze/40 underline-offset-4 hover:decoration-bronze"
+                      className="label-mono mt-3 inline-block text-[0.62rem] text-orange-deep underline decoration-orange-deep/40 underline-offset-4 hover:decoration-orange-deep"
                     >
                       Berkas asli ↗<span className="sr-only"> di Wikimedia Commons (membuka tab baru)</span>
                     </a>
