@@ -1,8 +1,8 @@
 import { photos } from "@/content/photos";
 import { partyRoles } from "@/content/profile";
 import { quotes } from "@/content/quotes";
+import { ArchPortrait } from "@/components/home/ArchPortrait";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { PhotoCaption } from "@/components/ui/PhotoCaption";
 import { QuoteBlock } from "@/components/ui/QuoteBlock";
@@ -22,20 +22,16 @@ const roles = [
 
 /** Bab VI: perjalanan di kepengurusan partai, hingga Sekretaris Jenderal DPP PKS. */
 export function Party() {
-  const photo = photos.kedubes2023Potret;
+  const photo = photos.potret2023;
   return (
     <section id="partai" aria-labelledby="partai-title" className="relative overflow-clip bg-night">
       <div className="container-x grid gap-16 py-28 lg:grid-cols-12 lg:gap-8 lg:py-44">
         <figure className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <ParallaxImage
-              src={photo.src}
-              alt={photo.alt}
-              sizes="(min-width: 1024px) 38vw, 92vw"
-              quality={80}
-              amount={14}
-              className="arch-clip aspect-[4/5] w-full bg-navy"
-              position="50% 30%"
+            <ArchPortrait
+              photo={photo}
+              sizes="(min-width: 480px) 27rem, 92vw"
+              className="aspect-[0.62] w-full max-w-[27rem] lg:max-w-[min(27rem,calc((100svh-13rem)*0.62))]"
             />
             <PhotoCaption photo={photo} className="mt-5 max-w-sm" />
           </div>

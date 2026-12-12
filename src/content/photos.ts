@@ -11,6 +11,8 @@ import gedungNusantara from "@/assets/photos/gedung-nusantara-2008.jpg";
 import paripurna2015 from "@/assets/photos/paripurna-2015.jpg";
 import senayan2024 from "@/assets/photos/senayan-2024.jpg";
 import lokBaintan from "@/assets/photos/lok-baintan-2018.jpg";
+import batik2023 from "@/assets/photos/habib-batik-2023.webp";
+import batik2023Relief from "@/assets/photos/habib-batik-2023-relief.webp";
 
 export type License = "Domain publik" | "CC BY 4.0" | "CC BY-SA 4.0";
 
@@ -121,7 +123,8 @@ export const photos = {
     license: "Domain publik",
     sourceUrl:
       "https://commons.wikimedia.org/wiki/File:DubesKim_Berbuka_Puasa_Bersama_Para_Pemimpin_Partai_Politik_Indonesia_Aboe_Bakar_Al-Habsyi.jpg",
-    changes: "Dipotong (crop) agar berfokus pada beliau; penyesuaian warna.",
+    changes:
+      "Dipotong (crop) agar berfokus pada beliau; penyesuaian warna. Khusus di hero beranda, latar belakang dihapus dan pencahayaannya diolah secara digital.",
     category: "tokoh",
   },
   gedungNusantara: {
@@ -178,6 +181,19 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 export const photoList: Photo[] = Object.values(photos);
+
+/**
+ * Sosok di hero beranda: potongan transparan dari foto `kedubes2023Potret`.
+ * `relief` menyimpan arah permukaan (merah = kanan, hijau = atas) dan letak kain
+ * batik (biru), dibaca adegan WebGL untuk menghitung jatuhnya cahaya.
+ * Bukan entri galeri tersendiri: kreditnya mengikuti foto asal.
+ */
+export const heroPortrait = {
+  src: batik2023,
+  relief: batik2023Relief,
+  alt: "Habib Aboe Bakar Alhabsyi tersenyum, mengenakan peci hitam, kacamata, dan kemeja batik.",
+  origin: photos.kedubes2023Potret,
+};
 
 export function photoCredit(p: Photo) {
   return `${p.author} · ${p.license}`;

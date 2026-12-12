@@ -2,48 +2,106 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { photos } from "@/content/photos";
+import { heroPortrait } from "@/content/photos";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { NameArt } from "./hero/NameArt";
+import { createHeroScene, type HeroLight, type HeroScene } from "./hero/scene";
 
-const ARCH_OPEN = "inset(0% 0% 0% 0% round 9999px 9999px 0px 0px)";
-const ARCH_CLOSED = "inset(100% 0% 0% 0% round 9999px 9999px 0px 0px)";
+/** Batas menunggu adegan WebGL sebelum pembuka berjalan dengan foto biasa. */
+const SCENE_TIMEOUT = 2600;
 
-const meta = [
-  { label: "Lahir", value: "Jakarta, 15 Oktober 1964" },
-  { label: "Dilantik ke DPR RI", value: "1 Oktober 2004" },
-  { label: "Fraksi", value: "Partai Keadilan Sejahtera" },
-];
+/** Lebih panjang dari kontur huruf mana pun, agar garis luar bisa digambar dari nol. */
+const OUTLINE_LENGTH = 560;
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const portrait = photos.potret2023;
+  const photo = useRef<HTMLImageElement>(null);
 
   useGSAP(
     () => {
       const el = root.current;
-      if (!el) return;
+      const img = photo.current;
+      if (!el || !img) return;
       const q = gsap.utils.selector(el);
-      el.classList.remove("hero-pending");
+      const [stage] = q<HTMLElement>("[data-stage]");
+      const [host] = q<HTMLElement>("[data-scene]");
 
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        // Bila datang lewat transisi halaman, tunggu tirai terangkat lebih dulu.
-        const delay = document.documentElement.dataset.curtain ? 0.85 : 0.15;
+      mm.add({ motion: MOTION_OK, still: "(prefers-reduced-motion: reduce)" }, (context) => {
+        const motion = Boolean(context.conditions?.motion);
+        const from = motion ? 0 : 1;
+        const light: HeroLight = { back: from, rim: from, key: from, threads: from, scroll: 0 };
 
-        gsap
-          .timeline({ delay, defaults: { ease: "expo.out" } })
-          .fromTo(q("[data-window]"), { clipPath: ARCH_CLOSED }, { clipPath: ARCH_OPEN, duration: 2, ease: "expo.inOut" }, 0)
-          .fromTo(q("[data-figure]"), { yPercent: 16, scale: 1.1 }, { yPercent: 0, scale: 1, duration: 2.4 }, 0.4)
-          .fromTo(q("[data-outline]"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6, ease: "power3.inOut" }, 0.15)
-          .fromTo(q("[data-line]"), { yPercent: 118 }, { yPercent: 0, duration: 1.6, stagger: 0.11 }, 0.9)
-          .fromTo(q("[data-fade]"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1.3, stagger: 0.07 }, 1.4);
+        // Pembuka: cahaya naik dari gelap, siluet dulu, lalu wajah; nama digambar
+        // sebagai garis luar sebelum terisi.
+        const intro = gsap.timeline({ paused: true });
+        if (motion) {
+          intro
+            .to(light, { back: 1, duration: 2.6, ease: "power1.inOut" }, 0)
+            .fromTo(q("[data-backdrop]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.6, ease: "power1.inOut" }, 0)
+            .to(light, { threads: 1, duration: 3.4, ease: "power2.inOut" }, 0)
+            .to(light, { rim: 1, duration: 2, ease: "power2.inOut" }, 0.1)
+            .to(light, { key: 1, duration: 2.4, ease: "power2.inOut" }, 0.7)
+            .fromTo(q("[data-photo]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.8, ease: "power2.out" }, 0.3)
+            .fromTo(
+              q("[data-outline] text"),
+              { strokeDasharray: OUTLINE_LENGTH, strokeDashoffset: OUTLINE_LENGTH },
+              { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut", stagger: 0.18 },
+              0.35,
+            )
+            .fromTo(q("[data-fill]"), { "--wipe": 0 }, { "--wipe": 1, duration: 1.7, ease: "power2.inOut" }, 1.7)
+            .fromTo(q("[data-outline]"), { "--filled": 0 }, { "--filled": 1, duration: 0.8, ease: "none" }, 3)
+            .fromTo(
+              q("[data-fade]"),
+              { autoAlpha: 0, y: 14 },
+              { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.12 },
+              2.35,
+            );
 
-        // Saat hero digulir keluar: potret, nama, dan keterangan bergerak dengan kecepatan berbeda.
-        gsap
-          .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
-          .to(q("[data-depth='figure']"), { yPercent: 8, ease: "none" }, 0)
-          .to(q("[data-depth='name']"), { yPercent: -30, ease: "none" }, 0)
-          .to(q("[data-depth='meta']"), { autoAlpha: 0, y: -60, ease: "none" }, 0);
+          // Gulir keluar: isi huruf luruh menjadi garis, kamera mendekat ke benang batik.
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true },
+            })
+            .to(light, { scroll: 1, duration: 1 }, 0)
+            .to(q("[data-depth='foot']"), { autoAlpha: 0, y: -28, duration: 0.28 }, 0)
+            .to(q("[data-depth='name']"), { scale: 1.26, duration: 0.95, ease: "power1.in" }, 0)
+            .fromTo(q("[data-depth='outline']"), { "--leaving": 0 }, { "--leaving": 1, duration: 0.06 }, 0)
+            .to(q("[data-depth='fill']"), { opacity: 0, duration: 0.36 }, 0.06)
+            .to(q("[data-depth='outline']"), { opacity: 0, duration: 0.34 }, 0.56);
+        }
+        el.classList.remove("hero-pending");
+
+        let scene: HeroScene | null = null;
+        let started = false;
+        let disposed = false;
+        const begin = () => {
+          if (started || disposed) return;
+          started = true;
+          // Bila datang lewat transisi halaman, tunggu tirai terangkat lebih dulu.
+          intro.delay(document.documentElement.dataset.curtain ? 0.7 : 0).play();
+        };
+        // Tanpa animasi tidak ada pembuka yang perlu diselaraskan dengan adegannya.
+        const timeout = window.setTimeout(begin, motion ? SCENE_TIMEOUT : 0);
+        createHeroScene({ stage, host, photo: img, reliefUrl: heroPortrait.relief.src, light, animate: motion })
+          .catch(() => null)
+          .then((created) => {
+            if (disposed) {
+              created?.destroy();
+              return;
+            }
+            scene = created;
+            // Datang setelah pembuka berjalan (jaringan lambat): melebur di atas foto biasa.
+            if (started && created) gsap.fromTo(host, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" });
+            begin();
+          });
+
+        return () => {
+          disposed = true;
+          window.clearTimeout(timeout);
+          scene?.destroy();
+        };
       });
       return () => mm.revert();
     },
@@ -51,126 +109,55 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} aria-labelledby="hero-title" className="hero-pending relative isolate overflow-clip bg-night">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_45%_at_50%_28%,rgba(194,162,106,0.16),transparent_70%)] lg:bg-[radial-gradient(42%_62%_at_76%_48%,rgba(194,162,106,0.15),transparent_72%)]"
-      />
+    <section ref={root} aria-labelledby="hero-title" className="hero-pending hero-track relative bg-night">
+      <div data-stage className="hero-stage sticky top-0 isolate h-svh overflow-clip bg-ink">
+        <div aria-hidden="true" data-hero data-backdrop className="hero-backdrop absolute inset-0" />
+        <figure>
+          <Image
+            ref={photo}
+            src={heroPortrait.src}
+            alt={heroPortrait.alt}
+            sizes="(max-aspect-ratio: 4/5) 150vw, 126vh"
+            quality={90}
+            preload
+            loading="eager"
+            data-hero
+            data-photo
+            className="hero-figure"
+          />
+          <figcaption className="sr-only">
+            Foto: {heroPortrait.origin.author}, {heroPortrait.origin.year}, {heroPortrait.origin.license}. Latar belakang
+            dihapus dan pencahayaan diolah secara digital.
+          </figcaption>
+        </figure>
+        <div data-scene aria-hidden="true" className="absolute inset-0" />
+        <div aria-hidden="true" className="hero-shade absolute inset-0" />
 
-      <div className="container-x relative min-h-svh">
-        {/* Potret resmi dalam bingkai lengkung */}
-        <div className="absolute left-1/2 top-[5.75rem] aspect-[0.551] w-[min(72vw,calc(52svh*0.551))] -translate-x-1/2 lg:top-auto lg:right-(--pad-x) lg:bottom-0 lg:left-auto lg:w-[min(34vw,calc(87svh*0.551))] lg:translate-x-0">
-          <div data-depth="figure" className="absolute inset-0">
-            <svg
-              data-hero
-              aria-hidden="true"
-              viewBox="0 0 108 185.49"
-              preserveAspectRatio="none"
-              className="absolute overflow-visible text-gold/70"
-              style={{ left: "-4%", top: "-2.204%", width: "108%", height: "102.204%" }}
-            >
-              <path
-                data-outline
-                d="M0 185.49V54A54 54 0 0 1 108 54V185.49"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.3"
-                pathLength={1}
-                strokeDasharray="1"
-              />
-            </svg>
-
-            <figure
-              data-hero
-              data-window
-              className="absolute inset-0 overflow-hidden bg-[linear-gradient(180deg,#1d2a45_0%,#111b30_58%,#0b1220_100%)]"
-              style={{ clipPath: ARCH_OPEN }}
-            >
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-[4%] mx-auto aspect-square w-[92%] rounded-full bg-[radial-gradient(circle,rgba(220,196,147,0.26),transparent_66%)]"
-              />
-              <Image
-                data-figure
-                src={portrait.src}
-                alt={portrait.alt}
-                sizes="(min-width: 1024px) 34vw, 82vw"
-                quality={90}
-                preload
-                loading="eager"
-                className="absolute bottom-0 left-[-5.55%] h-auto w-[111.1%] max-w-none origin-bottom"
-              />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-night via-night/80 to-transparent lg:h-[46%] lg:via-night/75" />
-              <figcaption className="sr-only">
-                {portrait.caption} Foto: {portrait.author}, {portrait.license}.
-              </figcaption>
-            </figure>
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
+          {/* Seni hurufnya di luar h1 supaya judul halaman tetap satu kalimat yang bersih. */}
+          <h1 id="hero-title" className="sr-only">
+            Habib Aboe Bakar Alhabsyi, S.E.
+          </h1>
+          <div className="w-(--name-w)">
+            <NameArt />
           </div>
-        </div>
 
-        {/* Teks */}
-        <div className="relative z-10 flex min-h-svh flex-col justify-end pb-8 pt-28 sm:pb-12 lg:max-w-[60%] lg:pb-14">
-          <div data-depth="meta">
-            <p data-fade data-hero className="label-mono flex items-center gap-3 text-gold">
-              <span aria-hidden="true" className="h-px w-8 bg-gold/60" />
-              Profil &amp; Biografi
+          <div data-depth="foot" className="flex h-(--foot) flex-col items-center px-(--pad-x) pb-5 text-center lg:pb-7">
+            <p data-hero data-fade className="hero-lead text-ivory/80">
+              Anggota DPR RI Fraksi PKS dari Kalimantan Selatan, lima periode{" "}
+              <span className="whitespace-nowrap">berturut-turut</span> sejak Pemilu 2004. Kini bertugas di Komisi III.
             </p>
-          </div>
-
-          <div data-depth="name" className="mt-5 lg:mt-8">
-            <h1
-              id="hero-title"
+            <a
               data-hero
-              className="font-display text-[clamp(3.1rem,min(15vw,9.6svh),6rem)] leading-[0.86] tracking-[-0.025em] text-ivory lg:text-[clamp(4rem,min(10.2vw,16.5svh),13.5rem)]"
+              data-fade
+              href="#prolog"
+              className="hero-cue label-mono mt-auto flex flex-col items-center gap-3 px-3 pt-1.5 text-[0.62rem] text-ivory/70 transition-colors hover:text-ivory"
             >
-              <span className="split-line-mask block overflow-hidden">
-                <span data-line className="block text-[0.5em] italic leading-[1.05] text-gold-soft">
-                  Habib
-                </span>
-              </span>{" "}
-              <span className="split-line-mask block overflow-hidden">
-                <span data-line className="block">
-                  Aboe Bakar
-                </span>
-              </span>{" "}
-              <span className="split-line-mask block overflow-hidden">
-                <span data-line className="block">
-                  Alhabsyi<span className="sr-only">,</span>{" "}
-                  <span className="ml-[0.04em] inline-block align-top font-sans text-[0.15em] font-medium leading-none tracking-[0.18em] text-ivory/60">
-                    S.E.
-                  </span>
-                </span>
+              Gulir untuk menjelajah
+              <span aria-hidden="true" className="relative block h-8 w-px overflow-hidden bg-ivory/15">
+                <span className="animate-scroll-cue absolute inset-0 bg-gold-soft" />
               </span>
-            </h1>
-          </div>
-
-          <div data-depth="meta" className="mt-7 lg:mt-10">
-            <p data-fade data-hero className="max-w-[27rem] text-[0.98rem] leading-relaxed text-ivory/75 lg:text-[1.05rem]">
-              Anggota DPR RI dari Kalimantan Selatan, lima periode berturut-turut sejak Pemilu 2004. Kini bertugas di
-              Komisi III.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-ivory/12 pt-6">
-              <dl className="hidden flex-wrap gap-x-10 gap-y-4 sm:flex">
-                {meta.map((item) => (
-                  <div key={item.label} data-fade data-hero>
-                    <dt className="label-mono text-[0.6rem] text-ivory/45">{item.label}</dt>
-                    <dd className="mt-1.5 text-[0.9rem] text-ivory/85">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a
-                href="#prolog"
-                data-fade
-                data-hero
-                className="label-mono group inline-flex items-center gap-4 text-ivory/55 transition-colors hover:text-ivory"
-              >
-                <span aria-hidden="true" className="relative block h-9 w-px overflow-hidden bg-ivory/15">
-                  <span className="animate-scroll-cue absolute inset-0 bg-gold" />
-                </span>
-                Gulir untuk membaca
-              </a>
-            </div>
+            </a>
           </div>
         </div>
       </div>

@@ -19,9 +19,6 @@
   --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --text-display-hero: clamp(4.1rem, 12.6vw, 15rem);
-  --text-display-hero--line-height: 0.84;
-  --text-display-hero--letter-spacing: -0.025em;
   --text-display-xl: clamp(3.2rem, 8vw, 9rem);
   --text-display-xl--line-height: 0.9;
   --text-display-xl--letter-spacing: -0.02em;
@@ -42,6 +39,9 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
+
+/* Layar tinggi (ponsel, tablet tegak): nama di hero disusun dua baris. */
+@custom-variant tall (@media (max-aspect-ratio: 4/5));
 
 /* ------------------------------------------------------------------ */
 /*  Utilities                                                          */
@@ -146,6 +146,108 @@
 @keyframes hero-fallback {
   to {
     opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Hero beranda                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Panggung menempel selama gulir pertama; sisanya adalah jarak untuk transisi keluar. */
+.hero-track {
+  height: 150svh;
+}
+
+/* Semua ukuran diturunkan dari satu garis: letak dagu tepat di atas nama.
+   Dengan begitu nama tidak pernah menutupi wajah, di layar seperti apa pun. */
+.hero-stage {
+  --name-w: min(84vw, 168svh);
+  --foot: 11rem;
+  --chin: calc(100svh - var(--foot) - var(--name-w) * 0.145 - 0.9rem);
+  --fig-h: min(114svh, (var(--chin) - 3.5rem) * 2.149);
+
+  @variant tall {
+    --name-w: min(88vw, 46rem);
+    --foot: 11.5rem;
+    --chin: calc(100svh - var(--foot) - var(--name-w) * 0.49);
+    --fig-h: min(190vw, (var(--chin) - 4.75rem) * 2.149);
+
+    /* Ponsel sangat sempit: keterangan menjadi empat baris. */
+    @media (max-width: 22rem) {
+      --foot: 12.75rem;
+    }
+  }
+}
+
+@media (min-width: 64rem) and (orientation: landscape) {
+  .hero-track {
+    height: 175svh;
+  }
+}
+
+/* Ponsel yang direbahkan: hanya nama dan satu baris keterangan. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .hero-stage {
+    --foot: 4.75rem;
+  }
+
+  .hero-cue {
+    display: none;
+  }
+}
+
+/* Dagu berada di 51,54% tinggi foto; sumbu badan tepat di tengahnya. */
+.hero-figure {
+  position: absolute;
+  top: calc(var(--chin) - var(--fig-h) * 0.5154);
+  left: calc(50% - var(--fig-h) * 0.5538);
+  width: calc(var(--fig-h) * 1.1077);
+  max-width: none;
+  height: var(--fig-h);
+  /* Hanya terlihat bila WebGL tidak tersedia: badan tetap luruh ke gelap. */
+  mask-image: linear-gradient(to bottom, #000 48%, rgb(0 0 0 / 0.42) 72%, transparent 94%);
+}
+
+/* Tanpa WebGL, suasana yang sama dibentuk oleh dua gradien di belakang foto. */
+.hero-backdrop {
+  background:
+    radial-gradient(44% 52% at 62% 37%, rgb(150 100 44 / 0.62), transparent 74%),
+    radial-gradient(48% 60% at 30% 42%, rgb(28 54 106 / 0.5), transparent 76%);
+}
+
+/* Badan tenggelam ke gelap, lalu menyatu dengan bagian berikutnya. */
+.hero-shade {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--chin) - 4svh),
+    rgb(7 11 20 / 0.34) calc(var(--chin) + 8svh),
+    rgb(9 15 27 / 0.72) calc(100% - var(--foot)),
+    var(--color-night) 97%
+  );
+}
+
+/* Garis luar huruf lenyap setelah terisi, dan muncul lagi saat isinya luruh digulir. */
+.hero-outline {
+  --filled: 1;
+  opacity: calc(1 - var(--filled) * (1 - var(--leaving, 0)));
+}
+
+.hero-wipe {
+  --wipe: 1;
+  mask-image: linear-gradient(100deg, #000 calc(var(--wipe) * 130% - 30%), transparent calc(var(--wipe) * 130%));
+}
+
+.hero-lead {
+  max-width: 36rem;
+  margin-top: 1.1rem;
+  font-size: clamp(0.9rem, 0.82rem + 0.28vw, 1.06rem);
+  line-height: 1.6;
+}
+
+@media (orientation: landscape) and (max-height: 30rem) {
+  .hero-lead {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -259,6 +361,10 @@ html[data-header="hidden"] .sticky-below-bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    height: auto;
+  }
+
   .hero-pending [data-hero],
   .intro-pending [data-intro-title],
   .intro-pending [data-intro-fade] {
